@@ -41,6 +41,7 @@ export type Dictionary = {
   landing: {
     brand: string;
     headline: string;
+    subline?: string;
     support: string;
     ctaStart: string;
     ctaDemo: string;
@@ -443,6 +444,7 @@ const en: Dictionary = {
   landing: {
     brand: "Ownvite",
     headline: "A celebration worth opening.",
+    subline: "For hosts who want it on their name.",
     support:
       "Stationery-grade invites on cream paper — hosted on your domain, not ours.",
     ctaStart: "Create an invitation",
