@@ -935,6 +935,7 @@ const es: Dictionary = {
   landing: {
     brand: "Ownvite",
     headline: "Una celebración que vale la pena abrir.",
+    subline: "Para anfitriones que lo quieren a su nombre.",
     support:
       "Invitaciones con calidad de papelería en papel crema — en tu dominio, no en el nuestro.",
     ctaStart: "Crear una invitación",

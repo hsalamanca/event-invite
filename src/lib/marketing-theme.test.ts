@@ -78,7 +78,7 @@ describe("marquee marketing chrome", () => {
     const es = getDictionary("es").landing;
     assert.equal(en.headline, "A celebration worth opening.");
     assert.equal(en.subline, "For hosts who want it on their name.");
-    assert.equal(es.subline, undefined);
+    assert.equal(es.subline, "Para anfitriones que lo quieren a su nombre.");
     assert.equal(
       en.support,
       "Stationery-grade invites on cream paper — hosted on your domain, not ours.",
