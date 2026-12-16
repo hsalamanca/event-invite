@@ -703,6 +703,13 @@ export default function InvitePage({
         about={aboutHtml}
         schedule={schedule}
         fiftyCelebrate={ui.fiftyCelebrate}
+        graduateCelebrate={ui.graduateCelebrate}
+        graduateClassOf={ui.graduateClassOf}
+        classYear={
+          /^\d{4}-/.test(event.dateISO || "")
+            ? event.dateISO.slice(0, 4)
+            : undefined
+        }
         rsvpLabel={ui.rsvp}
         detailsLabel={ui.details}
         leaveNoteLabel={ui.leaveNote}
@@ -5170,6 +5177,264 @@ export default function InvitePage({
           }
         }
 
+        :global(.invite-cover[data-layout="graduate"] .invite-cover-atmosphere-veil) {
+          background:
+            radial-gradient(
+              circle at 50% 6%,
+              color-mix(in srgb, #e9cf6a 30%, transparent),
+              transparent 42%
+            ),
+            linear-gradient(
+              180deg,
+              color-mix(in srgb, #16294a 82%, transparent) 0%,
+              color-mix(in srgb, #16294a 58%, transparent) 46%,
+              color-mix(in srgb, var(--invite-bg) 90%, transparent) 86%,
+              var(--invite-bg) 100%
+            );
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .graduate-confetti) {
+          pointer-events: none;
+          position: absolute;
+          inset: 0;
+          z-index: 0;
+          opacity: 0.75;
+          background-image:
+            radial-gradient(circle at 10% 18%, #e9cf6a 0 2.4px, transparent 3.4px),
+            radial-gradient(circle at 26% 9%, #ffffff 0 1.6px, transparent 2.6px),
+            radial-gradient(circle at 78% 14%, #c9a227 0 2.2px, transparent 3.2px),
+            radial-gradient(circle at 90% 30%, #ffffff 0 1.8px, transparent 2.8px),
+            radial-gradient(circle at 64% 6%, #e9cf6a 0 1.6px, transparent 2.6px),
+            radial-gradient(circle at 6% 44%, #c9a227 0 1.8px, transparent 2.8px),
+            radial-gradient(circle at 94% 52%, #e9cf6a 0 2px, transparent 3px);
+          animation: graduateTwinkle 6s ease-in-out infinite alternate;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .invite-card) {
+          position: relative;
+          overflow: hidden;
+          border: 1px solid color-mix(in srgb, #c9a227 70%, transparent);
+          border-radius: 0.5rem;
+          background:
+            radial-gradient(
+              circle at 50% 0%,
+              color-mix(in srgb, #e9cf6a 16%, transparent),
+              transparent 46%
+            ),
+            var(--invite-surface);
+          color: var(--invite-text);
+          box-shadow:
+            0 0 0 6px var(--invite-surface),
+            0 0 0 7px color-mix(in srgb, #c9a227 45%, transparent),
+            0 26px 60px color-mix(in srgb, #16294a 28%, transparent);
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .graduate-rule) {
+          position: absolute;
+          inset: 0.6rem;
+          z-index: 2;
+          border: 1.5px solid color-mix(in srgb, #c9a227 55%, transparent);
+          border-radius: 0.3rem;
+          pointer-events: none;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .graduate-tassel) {
+          position: absolute;
+          z-index: 3;
+          top: 0;
+          left: 1.6rem;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          pointer-events: none;
+          transform-origin: top center;
+          animation: graduateSway 4.5s ease-in-out infinite alternate;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .graduate-tassel-cord) {
+          width: 2px;
+          height: 2.6rem;
+          background: #c9a227;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .graduate-tassel-knot) {
+          width: 0.6rem;
+          height: 0.6rem;
+          border-radius: 999px;
+          background: #c9a227;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .graduate-tassel-fringe) {
+          width: 0.85rem;
+          height: 1.5rem;
+          margin-top: -0.1rem;
+          border-radius: 0 0 0.25rem 0.25rem;
+          background: repeating-linear-gradient(
+            90deg,
+            #c9a227 0 1.5px,
+            #e9cf6a 1.5px 3px
+          );
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .graduate-seal) {
+          position: absolute;
+          z-index: 3;
+          top: 1rem;
+          right: 1rem;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 0.1rem;
+          width: 5.4rem;
+          height: 5.4rem;
+          border-radius: 999px;
+          background: #16294a;
+          color: #fffdf8;
+          border: 2px solid #c9a227;
+          box-shadow:
+            0 0 0 3px #fffdf8,
+            0 0 0 4.5px color-mix(in srgb, #c9a227 60%, transparent),
+            0 10px 22px color-mix(in srgb, #16294a 30%, transparent);
+          text-align: center;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .graduate-seal-cap) {
+          width: 2rem;
+          height: auto;
+          color: #fffdf8;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .graduate-seal-label) {
+          font-family: var(--font-body);
+          font-size: 0.56rem;
+          font-weight: 600;
+          letter-spacing: 0.14em;
+          text-transform: uppercase;
+          color: #e9cf6a;
+          line-height: 1;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .graduate-seal-year) {
+          font-family: var(--font-display);
+          font-size: 1.1rem;
+          font-weight: 700;
+          line-height: 1;
+          color: #fffdf8;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .invite-card-photo) {
+          margin: 2.2rem auto 0;
+          width: min(70%, 16rem);
+          aspect-ratio: 4 / 5;
+          border-radius: 999px 999px 0.6rem 0.6rem;
+          border: 3px solid #c9a227;
+          background: #16294a;
+          box-shadow:
+            0 0 0 6px var(--invite-surface),
+            0 0 0 7px color-mix(in srgb, #16294a 35%, transparent),
+            0 16px 30px color-mix(in srgb, #16294a 22%, transparent);
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .invite-ornament--graduate) {
+          width: 10rem;
+          margin-bottom: 0.9rem;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .invite-card-host) {
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-size: clamp(1.15rem, 4.4vw, 1.5rem);
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          color: #16294a;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .invite-card-invite-line) {
+          font-family: var(--font-great-vibes), cursive;
+          font-style: normal;
+          font-weight: 400;
+          font-size: 1.55rem;
+          letter-spacing: 0.01em;
+          text-transform: none;
+          color: #a8861c;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .invite-card-headline) {
+          font-family: var(--font-display);
+          font-weight: 700;
+          font-size: clamp(2rem, 7vw, 3rem);
+          line-height: 1.08;
+          letter-spacing: -0.01em;
+          color: #16294a;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .invite-card-when) {
+          margin-top: 1rem;
+          padding: 1rem 1.15rem;
+          border-radius: 0.4rem;
+          background: #16294a;
+          color: #fffdf8;
+          border-top: 3px solid #c9a227;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .invite-card-date) {
+          font-family: var(--font-display);
+          font-weight: 600;
+          font-size: 1.2rem;
+          color: #e9cf6a;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .invite-card-time),
+        :global(.invite-cover[data-layout="graduate"] .invite-card-venue),
+        :global(.invite-cover[data-layout="graduate"] .invite-card-address) {
+          color: color-mix(in srgb, #fffdf8 86%, #16294a);
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .invite-card-tagline) {
+          color: var(--invite-muted);
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .btn-primary) {
+          border-radius: 999px;
+          background: #16294a;
+          color: #fffdf8;
+          font-weight: 700;
+          letter-spacing: 0.04em;
+          border: 2px solid #c9a227;
+          box-shadow: 0 10px 24px color-mix(in srgb, #16294a 26%, transparent);
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .btn-ghost) {
+          border-radius: 999px;
+          border: 2px solid color-mix(in srgb, #c9a227 70%, transparent);
+          background: #fffdf8;
+          color: #16294a;
+          font-weight: 600;
+        }
+
+        :global(.invite-cover[data-layout="graduate"] .invite-text-link) {
+          color: #8a6d14;
+        }
+
+        @keyframes graduateTwinkle {
+          from {
+            opacity: 0.45;
+          }
+          to {
+            opacity: 0.85;
+          }
+        }
+
+        @keyframes graduateSway {
+          from {
+            transform: rotate(-4deg);
+          }
+          to {
+            transform: rotate(4deg);
+          }
+        }
+
         :global(.invite-cover[data-layout="arcade"] .invite-cover-atmosphere-veil) {
           background:
             radial-gradient(
@@ -6660,6 +6925,8 @@ export default function InvitePage({
           :global(.celeste-glow),
           :global(.fifty-sparkle),
           :global(.fifty-badge),
+          :global(.graduate-confetti),
+          :global(.graduate-tassel),
           :global(.arcade-scanlines),
           :global(.arcade-badge),
           :global(.arcade-sticker--pad),

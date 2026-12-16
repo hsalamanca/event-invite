@@ -120,4 +120,21 @@ describe("public template gallery", () => {
     assert.equal(created.heroImage, princesa.heroImage);
     assert.equal(created.heroImage?.includes("quince-princesa-card"), false);
   });
+
+  it("offers a college graduation invite in the graduation picker", () => {
+    const grad = TEMPLATES.find((tpl) => tpl.id === "college-grad");
+    assert.ok(grad);
+    assert.equal(grad.layout, "graduate");
+    assert.ok(grad.categories.includes("graduation"));
+    assert.ok(grad.headlineEs && grad.taglineEs);
+    assert.equal(
+      existsSync(new URL(`../../public${grad.heroImage}`, import.meta.url)),
+      true,
+      grad.heroImage,
+    );
+
+    const preview = getCatalogPreviewEvent("college-grad");
+    assert.equal(preview?.templateId, "college-grad");
+    assert.equal(preview?.heroImage, grad.heroImage);
+  });
 });
