@@ -78,6 +78,14 @@ export default function LandingPage({ locale = "en" }: { locale?: Locale }) {
             >
               {t.headline}
             </h1>
+            {t.subline ? (
+              <p
+                className="mt-3 max-w-lg text-base leading-snug sm:mt-4 sm:text-lg"
+                style={{ color: "#FFFCFA" }}
+              >
+                {t.subline}
+              </p>
+            ) : null}
             <p
               className="mt-3 max-w-lg text-base leading-snug sm:mt-4 sm:text-lg"
               style={{ color: "#FFFCFA" }}
