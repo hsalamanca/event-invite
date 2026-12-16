@@ -5336,6 +5336,10 @@ export default function InvitePage({
             0 16px 30px color-mix(in srgb, #16294a 22%, transparent);
         }
 
+        :global(.invite-cover[data-layout="graduate"] .invite-card-photo img) {
+          object-position: center 30%;
+        }
+
         :global(.invite-cover[data-layout="graduate"] .invite-ornament--graduate) {
           width: 10rem;
           margin-bottom: 0.9rem;

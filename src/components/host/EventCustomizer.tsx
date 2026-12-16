@@ -871,6 +871,26 @@ export default function EventCustomizer({
                 }}
               />
             ) : null}
+            {resolveInviteLayout(draft.templateId) === "graduate" ? (
+              <ImageUpload
+                slug={event.slug}
+                value={draft.honoreePhotoUrl}
+                onChange={(url) => updateField("honoreePhotoUrl", url)}
+                allowClear
+                emptyPreviewSrc={getTemplate(draft.templateId).heroImage}
+                acceptUrl={safeInviteImageUrl}
+                labels={{
+                  title: t.graduatePhoto,
+                  hint: t.graduatePhotoHint,
+                  upload: t.graduatePhotoAdd,
+                  uploading: uploadLabels.uploading,
+                  replace: t.honoreePhotoReplace,
+                  remove: t.honoreePhotoRemove,
+                  orUrl: uploadLabels.orUrl,
+                  urlPlaceholder: uploadLabels.urlPlaceholder,
+                }}
+              />
+            ) : null}
             <label>
               <span>Hero video URL (optional)</span>
               <input

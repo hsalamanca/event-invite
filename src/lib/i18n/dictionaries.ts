@@ -164,6 +164,9 @@ export type Dictionary = {
     honoreePhotoAdd: string;
     honoreePhotoReplace: string;
     honoreePhotoRemove: string;
+    graduatePhoto: string;
+    graduatePhotoHint: string;
+    graduatePhotoAdd: string;
     quinceStory: string;
     parentsLine: string;
     padrinos: string;
@@ -636,6 +639,10 @@ const en: Dictionary = {
     honoreePhotoAdd: "Add her photo",
     honoreePhotoReplace: "Replace",
     honoreePhotoRemove: "Remove",
+    graduatePhoto: "Graduate’s photo",
+    graduatePhotoHint:
+      "Fills the arched frame on the invite. Empty keeps the cap and diploma illustration. JPG, PNG, WEBP · max 8MB.",
+    graduatePhotoAdd: "Add the graduate’s photo",
     quinceStory: "Quince story",
     parentsLine: "Parents line",
     padrinos: "Padrinos",
@@ -1134,6 +1141,10 @@ const es: Dictionary = {
     honoreePhotoAdd: "Agregar su foto",
     honoreePhotoReplace: "Reemplazar",
     honoreePhotoRemove: "Quitar",
+    graduatePhoto: "Foto del graduado",
+    graduatePhotoHint:
+      "Llena el marco en arco de la invitación. Vacío deja la ilustración del birrete y el diploma. JPG, PNG, WEBP · máx. 8MB.",
+    graduatePhotoAdd: "Agregar la foto del graduado",
     quinceStory: "Historia del quince",
     parentsLine: "Línea de los padres",
     padrinos: "Padrinos",
