@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync } from "node:fs";
 import { describe, it } from "node:test";
 import { TEMPLATES, buildEventFromTemplate, templateCatalogImage } from "./templates";
+import { getDictionary } from "./i18n/dictionaries";
 import {
   GALLERY_ALIAS_PATHS,
   GALLERY_BIRTHDAY_SAMPLE_PATH,
@@ -136,5 +137,14 @@ describe("public template gallery", () => {
     const preview = getCatalogPreviewEvent("college-grad");
     assert.equal(preview?.templateId, "college-grad");
     assert.equal(preview?.heroImage, grad.heroImage);
+  });
+
+  it("labels the graduate photo field in English and Spanish", () => {
+    for (const locale of ["en", "es"] as const) {
+      const host = getDictionary(locale).host;
+      assert.ok(host.graduatePhoto, locale);
+      assert.ok(host.graduatePhotoHint, locale);
+      assert.ok(host.graduatePhotoAdd, locale);
+    }
   });
 });

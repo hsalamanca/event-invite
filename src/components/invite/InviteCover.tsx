@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { sanitizeAboutHtml } from "@/lib/sanitize-about";
+import { safeInviteImageUrl } from "@/lib/safe-image-url";
 import type { InviteLayout } from "@/lib/templates";
 import type { ScheduleItem } from "@/lib/types";
 import {
@@ -1140,6 +1141,9 @@ export default function InviteCover({
   const isCeleste = quinceBordered;
   const isFifty = layout === "fifty";
   const isGraduate = layout === "graduate";
+  const graduatePhoto = isGraduate
+    ? safeInviteImageUrl(honoreePhotoUrl)
+    : undefined;
 
   const ageDigitsRaw = String(balloonDigits ?? "")
     .replace(/\D/g, "")
@@ -1666,7 +1670,10 @@ export default function InviteCover({
           {photoTop ? (
             <div className="invite-card-photo">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={heroImage} alt="" />
+              <img
+                src={graduatePhoto || heroImage}
+                alt={graduatePhoto ? honoreePhotoAlt || "" : ""}
+              />
             </div>
           ) : null}
 
