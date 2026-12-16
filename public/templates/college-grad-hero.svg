@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" role="img" aria-label="Graduation cap, diploma and laurel on navy">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1E3762"/>
+      <stop offset="0.55" stop-color="#16294A"/>
+      <stop offset="1" stop-color="#0D1A31"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.5">
+      <stop offset="0" stop-color="#E9CF6A" stop-opacity="0.32"/>
+      <stop offset="1" stop-color="#E9CF6A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F3DE8A"/>
+      <stop offset="0.5" stop-color="#C9A227"/>
+      <stop offset="1" stop-color="#A8861C"/>
+    </linearGradient>
+    <g id="leaf"><path d="M0 0c10-14 26-16 34-12C30-2 14 4 0 0z" fill="url(#gold)"/></g>
+  </defs>
+  <rect width="800" height="1000" fill="url(#bg)"/>
+  <rect width="800" height="1000" fill="url(#glow)"/>
+
+  <!-- confetti -->
+  <g fill="#E9CF6A" opacity="0.85">
+    <circle cx="90" cy="120" r="5"/><circle cx="700" cy="160" r="6"/><circle cx="160" cy="300" r="3.5"/>
+    <circle cx="640" cy="320" r="4"/><circle cx="110" cy="820" r="4.5"/><circle cx="690" cy="860" r="5"/>
+    <circle cx="400" cy="90" r="3.5"/><circle cx="260" cy="180" r="3"/><circle cx="560" cy="210" r="3"/>
+  </g>
+  <g fill="#FFFFFF" opacity="0.7">
+    <circle cx="210" cy="90" r="2.5"/><circle cx="600" cy="80" r="2.5"/><circle cx="740" cy="420" r="2.5"/>
+    <circle cx="60" cy="480" r="2.5"/><circle cx="230" cy="900" r="2.5"/><circle cx="560" cy="930" r="2.5"/>
+  </g>
+  <g fill="#C9A227" opacity="0.8">
+    <rect x="320" y="140" width="10" height="4" rx="2" transform="rotate(28 325 142)"/>
+    <rect x="500" y="130" width="12" height="4" rx="2" transform="rotate(-24 506 132)"/>
+    <rect x="720" y="620" width="12" height="4" rx="2" transform="rotate(40 726 622)"/>
+    <rect x="70" y="650" width="12" height="4" rx="2" transform="rotate(-36 76 652)"/>
+  </g>
+
+  <!-- laurel wreath -->
+  <g transform="translate(400 520)">
+    <path d="M-170 40c-30-90 10-200 110-250" fill="none" stroke="#C9A227" stroke-width="4" stroke-linecap="round"/>
+    <path d="M170 40c30-90-10-200-110-250" fill="none" stroke="#C9A227" stroke-width="4" stroke-linecap="round"/>
+    <g>
+      <use href="#leaf" transform="translate(-168 20) rotate(-110)"/>
+      <use href="#leaf" transform="translate(-178 -30) rotate(-95)"/>
+      <use href="#leaf" transform="translate(-172 -82) rotate(-80)"/>
+      <use href="#leaf" transform="translate(-150 -130) rotate(-62)"/>
+      <use href="#leaf" transform="translate(-116 -170) rotate(-45)"/>
+      <use href="#leaf" transform="translate(-76 -200) rotate(-28)"/>
+    </g>
+    <g transform="scale(-1 1)">
+      <use href="#leaf" transform="translate(-168 20) rotate(-110)"/>
+      <use href="#leaf" transform="translate(-178 -30) rotate(-95)"/>
+      <use href="#leaf" transform="translate(-172 -82) rotate(-80)"/>
+      <use href="#leaf" transform="translate(-150 -130) rotate(-62)"/>
+      <use href="#leaf" transform="translate(-116 -170) rotate(-45)"/>
+      <use href="#leaf" transform="translate(-76 -200) rotate(-28)"/>
+    </g>
+  </g>
+
+  <!-- mortarboard -->
+  <g transform="translate(400 420)">
+    <path d="M-120 92v70c66 44 174 44 240 0V92L0 140z" fill="#0B1529"/>
+    <path d="M-120 92v70c66 44 174 44 240 0V92L0 140z" fill="none" stroke="#C9A227" stroke-width="3"/>
+    <path d="M0 -10L200 76 0 162-200 76z" fill="#0B1529" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"/>
+    <circle cx="0" cy="76" r="9" fill="url(#gold)"/>
+    <path d="M0 76L150 120v86" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="150" cy="212" r="10" fill="url(#gold)"/>
+    <path d="M138 216h24l6 58h-36z" fill="url(#gold)"/>
+    <path d="M142 230v40M150 230v42M158 230v40" stroke="#A8861C" stroke-width="2"/>
+  </g>
+
+  <!-- diploma -->
+  <g transform="translate(400 720) rotate(-8)">
+    <rect x="-150" y="-26" width="300" height="52" rx="26" fill="#FFFDF8"/>
+    <ellipse cx="-150" cy="0" rx="14" ry="26" fill="#EDE5D3"/>
+    <ellipse cx="150" cy="0" rx="14" ry="26" fill="#EDE5D3"/>
+    <rect x="-22" y="-28" width="44" height="56" fill="#C9A227"/>
+    <path d="M-10 26l-14 44 14-10 10 14 4-48zM10 26l14 44-14-10-10 14-4-48z" fill="#A8861C"/>
+  </g>
+</svg>

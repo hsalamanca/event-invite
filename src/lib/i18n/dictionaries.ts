@@ -328,6 +328,8 @@ export type Dictionary = {
     quinceUnmute: string;
     honoreePhotoAlt: string;
     fiftyCelebrate: string;
+    graduateCelebrate: string;
+    graduateClassOf: string;
     collageInvite: string;
     date: string;
     time: string;
@@ -812,6 +814,8 @@ const en: Dictionary = {
     quinceUnmute: "Play music",
     honoreePhotoAlt: "Photo of {name}",
     fiftyCelebrate: "is celebrating fifty fabulous years",
+    graduateCelebrate: "invites you to a graduation celebration",
+    graduateClassOf: "Class of",
     collageInvite: "birthday of",
     date: "Date",
     time: "Time",
@@ -1311,6 +1315,8 @@ const es: Dictionary = {
     quinceUnmute: "Reproducir música",
     honoreePhotoAlt: "Foto de {name}",
     fiftyCelebrate: "celebra cincuenta años fabulosos",
+    graduateCelebrate: "te invita a una celebración de graduación",
+    graduateClassOf: "Generación",
     collageInvite: "cumpleaños de",
     date: "Fecha",
     time: "Hora",

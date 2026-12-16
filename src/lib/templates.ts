@@ -43,6 +43,7 @@ export type InviteLayout =
   | "quinceframe"
   | "quinceweb"
   | "fifty"
+  | "graduate"
   | "splash"
   | "collage"
   | "livewedding"
@@ -434,6 +435,19 @@ const goldenFifty: Theme = {
     accentSecondary: "#FF7A59",
     textPrimary: "#3A2A14",
     textMuted: "#8A7355",
+  },
+  fonts: { display: "Playfair Display", body: "Outfit" },
+};
+
+/** College graduation — school navy, diploma ivory, honors gold */
+const collegeGrad: Theme = {
+  colors: {
+    background: "#F6F2E9",
+    surface: "#FFFDF8",
+    accentPrimary: "#16294A",
+    accentSecondary: "#C9A227",
+    textPrimary: "#16294A",
+    textMuted: "#5B6880",
   },
   fonts: { display: "Playfair Display", body: "Outfit" },
 };
@@ -1369,6 +1383,27 @@ export const TEMPLATES: EventTemplate[] = [
       "Half a century of stories — join us for champagne, cake, and a night to toast!",
     taglineEs:
       "Medio siglo de historias — ¡acompáñanos a brindar con champán y pastel!",
+  },
+  {
+    id: "college-grad",
+    name: "Cap & gown",
+    nameEs: "Toga y birrete",
+    description:
+      "School navy and honors gold — college graduations, commencement parties, and degree celebrations.",
+    descriptionEs:
+      "Azul marino y oro de honores — graduaciones universitarias, fiestas de grado y celebraciones de título.",
+    inspiredBy: "Commencement programs and diploma stationery",
+    inspiredByEs: "Programas de graduación y papelería de diploma",
+    categories: ["graduation", "party"],
+    layout: "graduate",
+    theme: collegeGrad,
+    heroImage: "/templates/college-grad-hero.svg",
+    headline: "The Tassel Was Worth the Hassle",
+    headlineEs: "Valió la pena cada desvelo",
+    tagline:
+      "Years of late nights and early classes come down to one walk across the stage. Join us to celebrate.",
+    taglineEs:
+      "Años de desvelos y clases tempranas se resumen en un paseo por el escenario. Acompáñanos a celebrar.",
   },
 ];
 

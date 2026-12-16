@@ -57,6 +57,12 @@ type InviteCoverProps = {
   about?: string;
   schedule?: ScheduleItem[];
   fiftyCelebrate?: string;
+  /** Graduate layout: invite line under the host's name */
+  graduateCelebrate?: string;
+  /** Graduate layout: seal label before the class year ("Class of") */
+  graduateClassOf?: string;
+  /** Graduate layout: four-digit class year, usually the event's year */
+  classYear?: string;
   splashInvite?: string;
   collageInvite?: string;
   balloonDigits?: string | null;
@@ -774,6 +780,26 @@ function QuinceBloomButterflies() {
   );
 }
 
+function MortarboardIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 48 32" aria-hidden>
+      <path d="M24 2l22 9.5L24 21 2 11.5z" fill="currentColor" />
+      <path
+        d="M11 15.8v7.4c7.4 4.6 18.6 4.6 26 0v-7.4L24 21.4z"
+        fill="currentColor"
+        opacity="0.88"
+      />
+      <path
+        d="M41 13.4v10.2"
+        stroke="#C9A227"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+      <circle cx="41" cy="25.4" r="2.4" fill="#C9A227" />
+    </svg>
+  );
+}
+
 function Ornament({ layout }: { layout: InviteLayout }) {
   if (layout === "comic") {
     return (
@@ -906,6 +932,36 @@ function Ornament({ layout }: { layout: InviteLayout }) {
       </svg>
     );
   }
+  if (layout === "graduate") {
+    return (
+      <svg
+        className="invite-ornament invite-ornament--graduate"
+        viewBox="0 0 160 28"
+        aria-hidden
+      >
+        <path d="M8 15h44M108 15h44" stroke="#C9A227" strokeWidth="1.4" />
+        <path
+          d="M56 15c4-4 8-4 10 0M94 15c2-4 6-4 10 0"
+          fill="none"
+          stroke="#C9A227"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+        <path d="M80 5l14 6-14 6-14-6z" fill="#16294A" />
+        <path
+          d="M72 14.2v4.6c4.6 2.6 11.4 2.6 16 0v-4.6L80 17.6z"
+          fill="#16294A"
+        />
+        <path
+          d="M92 11.6v7.2"
+          stroke="#C9A227"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+        />
+        <circle cx="92" cy="20.2" r="1.6" fill="#C9A227" />
+      </svg>
+    );
+  }
   if (layout === "arcade") {
     return (
       <div className="invite-ornament invite-ornament--arcade" aria-hidden>
@@ -1029,6 +1085,9 @@ export default function InviteCover({
   about,
   schedule,
   fiftyCelebrate,
+  graduateCelebrate,
+  graduateClassOf,
+  classYear,
   splashInvite,
   collageInvite,
   balloonDigits,
@@ -1063,7 +1122,8 @@ export default function InviteCover({
     layout === "azure" ||
     layout === "arcade" ||
     layout === "quince" ||
-    layout === "fifty";
+    layout === "fifty" ||
+    layout === "graduate";
   const isComic = layout === "comic";
   const isSuperhero = layout === "superhero";
   const isSuperburst = layout === "superburst";
@@ -1079,6 +1139,7 @@ export default function InviteCover({
   const isQuinceframe = layout === "quinceframe" || layout === "quinceweb";
   const isCeleste = quinceBordered;
   const isFifty = layout === "fifty";
+  const isGraduate = layout === "graduate";
 
   const ageDigitsRaw = String(balloonDigits ?? "")
     .replace(/\D/g, "")
@@ -1104,7 +1165,9 @@ export default function InviteCover({
                   ? quinceInvite || invitesYou
                   : isFifty
                     ? fiftyCelebrate || invitesYou
-                    : invitesYou;
+                    : isGraduate
+                      ? graduateCelebrate || invitesYou
+                      : invitesYou;
 
   return (
     <section
@@ -1160,6 +1223,7 @@ export default function InviteCover({
       ) : null}
       {isCeleste ? <div className="celeste-glow" aria-hidden /> : null}
       {isFifty ? <div className="fifty-sparkle" aria-hidden /> : null}
+      {isGraduate ? <div className="graduate-confetti" aria-hidden /> : null}
       {isArcade ? <div className="arcade-scanlines" aria-hidden /> : null}
 
       <div className="invite-cover-stage">
@@ -1567,6 +1631,28 @@ export default function InviteCover({
               <span className="fifty-corner fifty-corner--br" aria-hidden />
               <span className="fifty-badge" aria-hidden>
                 50
+              </span>
+            </>
+          ) : null}
+
+          {isGraduate ? (
+            <>
+              <span className="graduate-rule" aria-hidden />
+              <span className="graduate-tassel" aria-hidden>
+                <span className="graduate-tassel-cord" />
+                <span className="graduate-tassel-knot" />
+                <span className="graduate-tassel-fringe" />
+              </span>
+              <span className="graduate-seal" aria-hidden>
+                <MortarboardIcon className="graduate-seal-cap" />
+                {classYear ? (
+                  <>
+                    <span className="graduate-seal-label">
+                      {graduateClassOf || "Class of"}
+                    </span>
+                    <span className="graduate-seal-year">{classYear}</span>
+                  </>
+                ) : null}
               </span>
             </>
           ) : null}
